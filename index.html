@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Caffeine Cove | Animated Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+        }
+
+        body {
+            background: #faf3e0;
+            scroll-behavior: smooth;
+        }
+
+        /* ----- STEAM ANIMATION (coffee er theke dhoya urtese) ----- */
+        .hero-steam {
+            background: linear-gradient(135deg, #5e3a1c, #3e2a1b);
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .steam-container {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 200px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .steam {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            width: 8px;
+            height: 70px;
+            background: rgba(255, 255, 245, 0.7);
+            border-radius: 50%;
+            filter: blur(6px);
+            animation: rise 2.2s infinite ease-out;
+            opacity: 0;
+        }
+
+        .steam:nth-child(1) { left: 45%; animation-delay: 0s; width: 12px; height: 85px; }
+        .steam:nth-child(2) { left: 52%; animation-delay: 0.5s; width: 14px; height: 95px; }
+        .steam:nth-child(3) { left: 48%; animation-delay: 0.9s; width: 10px; height: 70px; }
+        .steam:nth-child(4) { left: 55%; animation-delay: 1.3s; width: 9px; height: 80px; }
+        .steam:nth-child(5) { left: 42%; animation-delay: 1.7s; width: 11px; height: 75px; }
+        .steam:nth-child(6) { left: 58%; animation-delay: 2s; width: 13px; height: 90px; }
+        .steam:nth-child(7) { left: 35%; animation-delay: 0.3s; width: 7px; height: 60px; }
+        .steam:nth-child(8) { left: 62%; animation-delay: 1.1s; width: 8px; height: 68px; }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scaleX(1);
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.9;
+                transform: translateY(-55px) scaleX(1.3);
+            }
+            100% {
+                transform: translateY(-120px) scaleX(2);
+                opacity: 0;
+            }
+        }
+
+        .coffee-giant {
+            font-size: 7rem;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.3));
+            animation: gentleFloat 3s infinite ease-in-out;
+            z-index: 5;
+            position: relative;
+        }
+
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-text {
+            z-index: 5;
+            color: #fff6e8;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-top: 1rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            letter-spacing: 2px;
+            word-break: keep-all;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        /* nav */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            background: #2c1a0e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fae7c3;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .nav-menu a:hover {
+            background: #b97f44;
+            color: #2c1a0e;
+        }
+
+        /* sections */
+        .section {
+            padding: 3rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #4b2e19;
+            border-bottom: 4px solid #d9a066;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 0.4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            text-align: center;
+            padding-bottom: 1.2rem;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #e9dbc9;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e1cfb5;
+            color: #7b4a2e;
+        }
+
+        /* placeholder simulation - but images will use actual jpg names */
+        .menu-card h3 {
+            margin: 1rem 0 0.3rem;
+            font-size: 1.7rem;
+            color: #5a351a;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #c26e2c;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        /* about section with hafsa.jpg + story + game */
+        .about-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            background: #fef3e4;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 60% 40% 50% 50%;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            background: #cfa67b;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            border: 4px solid #ffe1b9;
+        }
+
+        .story-box {
+            flex: 2;
+            background: #fffaf2;
+            padding: 1.5rem;
+            border-radius: 36px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #2f241b;
+        }
+
+        .story-box h3 {
+            font-size: 1.8rem;
+            color: #a5562c;
+            margin-bottom: 1rem;
+        }
+
+        /* mini game */
+        .game-area {
+            margin-top: 2rem;
+            background: #e6d5be;
+            border-radius: 40px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3b2a1c;
+        }
+
+        .coffee-cup-game {
+            background: #dbbc87;
+            border-radius: 60px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bean-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .bean-btn {
+            background: #6b3f1c;
+            border: none;
+            color: white;
+            padding: 0.8rem 1.4rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        .bean-btn:active {
+            transform: scale(0.96);
+        }
+
+        .game-message {
+            background: #3b2a1f;
+            padding: 0.6rem;
+            border-radius: 60px;
+            color: #ffefcf;
+            font-weight: bold;
+            width: 80%;
+            margin: 10px auto;
+        }
+
+        #brewResult {
+            font-size: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .reset-game {
+            background: #c2823a;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* footer */
+        footer {
+            background: #1f1309;
+            color: #e7cfb0;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+
+        .create-by {
+            font-family: monospace;
+            letter-spacing: 1px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav-menu">
+    <a href="#home">☕ Home</a>
+    <a href="#menu">📋 Menu</a>
+    <a href="#about">🌟 About & Game</a>
+</nav>
+
+<!-- Hero + STEAM animation (coffee theke dhoya urtese) -->
+<section id="home" class="hero-steam">
+    <div class="steam-container">
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+    </div>
+    <div class="coffee-giant">☕✨</div>
+    <div class="hero-text">
+        <h1>Caffeine Cove</h1>
+        <p>where steam swirls & dreams percolate</p>
+    </div>
+</section>
+
+<!-- MENU section - pics with jpg names: cappuccino.jpg, croissant.jpg, iced-latte.jpg, espresso.jpg -->
+<section id="menu" class="section">
+    <div style="text-align: center;">
+        <span class="section-title">✦ Our Brews & Bites ✦</span>
+    </div>
+    <div class="menu-grid">
+        <!-- Cappuccino -->
+        <div class="menu-card">
+            <div class="menu-img">
+                <img src="cappuccino.jpg" alt="Cappuccino" class="menu-img" style="width:100%; height:100%; object-fit:cover;" onerror="this.onerror=null; this.src='https://placehold.co/400x300/decbb2/7b3f1c?text=Cappuccino.jpg'; this.style.objectFit='cover';">
+            </div>
+            <h3>Cappuccino</h3>
+            <p>Rich espresso, velvety foam</p>
+            <div class="price">$4.50</div>
+        </div>
+        <!-- Croissant -->
+        <div class="menu-card">
+            <div class="menu-img">
+                <img src="croissant.jpg" alt="Croissant" class="menu-img" style="width:100%; height:100%; object-fit:cover;" onerror="this.onerror=null; this.src='https://placehold.co/400x300/debc93/875d38?text=Croissant.jpg';">
+            </div>
+            <h3>Croissant</h3>
+            <p>Buttery, flaky perfection</p>
+            <div class="price">$3.25</div>
+        </div>
+        <!-- Iced Latte -->
+        <div class="menu-card">
+            <div class="menu-img">
+                <img src="iced-latte.jpg" alt="Iced Latte" class="menu-img" style="width:100%; height:100%; object-fit:cover;" onerror="this.onerror=null; this.src='https://placehold.co/400x300/dbc1a0/9b5e2c?text=Iced-Latte.jpg';">
+            </div>
+            <h3>Iced Latte</h3>
+            <p>Chilled & creamy espresso</p>
+            <div class="price">$5.25</div>
+        </div>
+        <!-- Espresso -->
+        <div class="menu-card">
+            <div class="menu-img">
+                <img src="espresso.jpg" alt="Espresso" class="menu-img" style="width:100%; height:100%; object-fit:cover;" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e2caad/a4511e?text=Espresso.jpg';">
+            </div>
+            <h3>Espresso</h3>
+            <p>Bold, intense, soul-warming</p>
+            <div class="price">$3.00</div>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; opacity:0.7;">※ Please add your images: cappuccino.jpg, croissant.jpg, iced-latte.jpg, espresso.jpg in same folder</p>
+</section>
+
+<!-- ABOUT + GAME + Hafsa story + hafsa.jpg -->
+<section id="about" class="section">
+    <div style="text-align: center;">
+        <span class="section-title">☕ Meet the owner & play game ☕</span>
+    </div>
+    <div class="about-flex">
+        <div class="about-img">
+            <!-- hafsa.jpg image -->
+            <img src="hafsa.jpg" alt="Hafsa - Owner" onerror="this.onerror=null; this.src='https://placehold.co/500x500/e7cba5/8b5a2b?text=Hafsa.jpg'; this.style.objectFit='cover';">
+        </div>
+        <div class="story-box">
+            <h3>✦ Hafsa's Journey ✦</h3>
+            <p>From a small cart under the rain to the heart of Caffeine Cove — my name is Hafsa, and every bean tells a story. 
+            I started with only an old espresso machine, passion, and sleepless nights. I faced countless struggles: no investors, 
+            doubting voices, but coffee became my anchor. Through relentless dedication, I built a space where community, art, 
+            and aroma unite. Today, Caffeine Cove isn't just a shop — it's a dream brewed with resilience. Every swirl of steam 
+            carries a piece of my heart. <strong>“Success tastes better when shared.”</strong> — Hafsa</p>
+            <div style="margin-top: 12px; font-style: italic;">🏆 From struggle to steam: never stop believing.</div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE GAME (coffee-themed fun) -->
+    <div class="game-area">
+        <div class="game-title">🎮 BARISTA CHALLENGE 🎮</div>
+        <p>Help Hafsa brew the perfect coffee! Collect coffee beans and steam milk to make a signature latte.</p>
+        <div class="coffee-cup-game">
+            <div style="font-size: 3rem;">🧋✨</div>
+            <div class="bean-buttons">
+                <button class="bean-btn" data-ingredient="bean">☕ Coffee Bean (+1)</button>
+                <button class="bean-btn" data-ingredient="milk">🥛 Steam Milk (+1)</button>
+                <button class="bean-btn" id="brewBtn">🔥 BREW COFFEE 🔥</button>
+            </div>
+            <div class="game-message" id="inventoryDisplay">Beans: 0 | Milk: 0</div>
+            <div id="brewResult" style="font-weight: bold; background: #f3e5cd; padding: 8px 20px; border-radius: 50px;"></div>
+            <button class="reset-game" id="resetGameBtn">⟳ Reset Barista Tools</button>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 8px;">★ Collect 2 beans + 1 milk and hit BREW for a perfect latte! ★</p>
+    </div>
+</section>
+
+<footer>
+    <div class="create-by">✨ create by hafsa ✨</div>
+    <div style="margin-top: 8px;">© Caffeine Cove — Where steam rises and dreams come alive</div>
+</footer>
+
+<script>
+    // ========================
+    // MENU image fallback: already handled inline with onerror, but we also ensure consistency.
+    // Also add steam animation robust.
+    // Coffee game logic + inventory
+    // ========================
+    (function() {
+        // Game state
+        let beans = 0;
+        let milk = 0;
+        const inventoryDisplay = document.getElementById('inventoryDisplay');
+        const brewResultDiv = document.getElementById('brewResult');
+        
+        function updateUI() {
+            inventoryDisplay.innerText = `☕ Beans: ${beans} | 🥛 Milk: ${milk}`;
+        }
+        
+        // Bean and milk buttons
+        const beanBtns = document.querySelectorAll('.bean-btn[data-ingredient]');
+        beanBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const ingredient = btn.getAttribute('data-ingredient');
+                if (ingredient === 'bean') {
+                    beans++;
+                    showTemporaryMsg(`+1 coffee bean! (Total ${beans})`);
+                } else if (ingredient === 'milk') {
+                    milk++;
+                    showTemporaryMsg(`+1 steamed milk! (Total ${milk})`);
+                }
+                updateUI();
+                // clear brew result message when ingredients change? optional but user friendly
+                brewResultDiv.innerHTML = '';
+            });
+        });
+        
+        // Brew action
+        const brewBtn = document.getElementById('brewBtn');
+        brewBtn.addEventListener('click', () => {
+            if (beans >= 2 && milk >= 1) {
+                beans -= 2;
+                milk -= 1;
+                updateUI();
+                brewResultDiv.innerHTML = '🎉✨ PERFECT LATTE! ✨🎉 <br> Hafsa says: "You nailed it! Pure coffee artistry!"';
+                brewResultDiv.style.background = '#b87c44';
+                brewResultDiv.style.color = 'white';
+                // special effect steam? add little extra fun
+                createSteamEffect();
+            } else {
+                let need = [];
+                if (beans < 2) need.push(`${2-beans} more bean(s)`);
+                if (milk < 1) need.push(`1 milk`);
+                brewResultDiv.innerHTML = `❌ Not enough ingredients! Need 2 beans + 1 milk. You need: ${need.join(', ')}. ❌`;
+                brewResultDiv.style.background = '#edd4b0';
+                brewResultDiv.style.color = '#a13e1a';
+            }
+            setTimeout(() => {
+                if(brewResultDiv.innerHTML.includes('PERFECT LATTE')) {
+                    // keep for 3 sec but dont remove automatically? fine, but after 4 sec reset bg?
+                }
+            }, 200);
+        });
+        
+        function showTemporaryMsg(msg) {
+            const originalText = inventoryDisplay.innerText;
+            inventoryDisplay.innerText = msg;
+            setTimeout(() => {
+                if(inventoryDisplay.innerText === msg) updateUI();
+            }, 800);
+            setTimeout(() => updateUI(), 900);
+        }
+        
+        // reset game
+        const resetBtn = document.getElementById('resetGameBtn');
+        resetBtn.addEventListener('click', () => {
+            beans = 0;
+            milk = 0;
+            updateUI();
+            brewResultDiv.innerHTML = '✨ Barista tools reset! Start collecting beans & milk ✨';
+            brewResultDiv.style.background = '#f3e5cd';
+            brewResultDiv.style.color = '#3b2a1c';
+        });
+        
+        function createSteamEffect() {
+            // small dom effect near brew result just for joy
+            const tempSteam = document.createElement('div');
+            tempSteam.innerText = '💨☁️';
+            tempSteam.style.position = 'relative';
+            tempSteam.style.fontSize = '2rem';
+            tempSteam.style.animation = 'rise 1s ease-out forwards';
+            tempSteam.style.textAlign = 'center';
+            tempSteam.style.pointerEvents = 'none';
+            brewResultDiv.parentNode.appendChild(tempSteam);
+            setTimeout(() => tempSteam.remove(), 1000);
+        }
+        
+        // Also ensure any images missing don't break UI: already gracefully fallback via onerror.
+        // extra: For user provided images if they put actual jpg, it will show.
+        // Additionally we can also adjust to load better.
+        
+        // smooth navigation
+        document.querySelectorAll('.nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElem = document.getElementById(targetId);
+                if(targetElem) {
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Optional: preload steam energy? no needed.
+        console.log('Caffeine Cove active — created by hafsa. Menu pics: cappuccino.jpg, croissant.jpg, iced-latte.jpg, espresso.jpg + about hafsa.jpg');
+        
+        // One extra steam floating effect on scroll? but main steam already in hero.
+        // also ensure the coffee steam animation is always present, I've added multiple steam divs.
+        
+        // add dynamic resizing for menu images to maintain aspect.
+        const allMenuImgs = document.querySelectorAll('.menu-img img');
+        allMenuImgs.forEach(img => {
+            if(img.complete && (img.naturalWidth === 0 || img.naturalHeight === 0)) {
+                // already handled onerror fallback.
+            }
+            img.addEventListener('error', function() {
+                // Fallback placeholder if onerror didn't trigger? but we already set inline onerror, just safe.
+                if(!this.src.includes('placehold.co')) {
+                    this.onerror = null;
+                    this.src = 'https://placehold.co/400x300/decbb2/7b3f1c?text=Menu+Image';
+                }
+            });
+        });
+        
+        // about hafsa image fallback
+        const hafsaImg = document.querySelector('.about-img img');
+        if(hafsaImg) {
+            hafsaImg.addEventListener('error', () => {
+                if(!hafsaImg.src.includes('placehold.co')) {
+                    hafsaImg.src = 'https://placehold.co/500x500/e7cba5/8b5a2b?text=Hafsa.jpg';
+                }
+            });
+        }
+        
+        // Bonus: extra floating steam on whole page for ambiance? no, keep minimal.
+    })();
+</script>
+
+<!-- Additional style to make the steam animation smoother, and image consistency -->
+<style>
+    .menu-img img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s;
+    }
+    .menu-card:hover .menu-img img {
+        transform: scale(1.02);
+    }
+    .menu-img {
+        background: #e1cfb5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        height: 210px;
+    }
+    ::selection {
+        background: #ca9a6e;
+        color: #2a1c0e;
+    }
+    button {
+        cursor: pointer;
+        font-family: inherit;
+    }
+    @keyframes gentleFloat {
+        0% { transform: translateY(0px);}
+        100% { transform: translateY(-6px);}
+    }
+    .steam-container {
+        filter: drop-shadow(0 0 2px rgba(255,240,200,0.8));
+    }
+</style>
+</body>
+</html>
